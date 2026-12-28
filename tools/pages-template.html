@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProxyEnv Matrix — see which proxy environment variables each client really obeys</title>
+<meta name="description" content="ProxyEnv Matrix runs curl, wget, git, Python, Node, Go, npm and more against local test proxies and shows which HTTP_PROXY, HTTPS_PROXY and NO_PROXY settings each client obeys or silently ignores.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2550'/%3E%3Crect x='12' y='14' width='16' height='10' rx='2' fill='%2334d399'/%3E%3Crect x='34' y='14' width='18' height='10' rx='2' fill='%23fbbf24'/%3E%3Crect x='12' y='30' width='16' height='10' rx='2' fill='%23fbbf24'/%3E%3Crect x='34' y='30' width='18' height='10' rx='2' fill='%2334d399'/%3E%3Crect x='12' y='46' width='16' height='8' rx='2' fill='%236ea8fe'/%3E%3Crect x='34' y='46' width='18' height='8' rx='2' fill='%236ea8fe'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0b1020; --panel:#121933; --panel2:#0f152b; --line:#243056; --text:#e6eaf5; --muted:#9aa6c7; --accent:#6ea8fe; --accent2:#8b5cf6; --bad:#f87171; --warn:#fbbf24; --ok:#34d399; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(1200px 600px at 10% -10%, #1b2550 0%, var(--bg) 60%); color:var(--text); min-height:100vh; }
+  a { color: var(--accent); }
+  code, pre, textarea, input[type=text] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+  header.top { padding:30px 0 6px; }
+  .top-inner { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; justify-content:space-between; }
+  h1 { margin:0; font-size:32px; letter-spacing:-.02em; }
+  h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tagline { color:var(--muted); margin:6px 0 0; max-width:720px; }
+  .gh { border:1px solid var(--line); background:var(--panel); padding:8px 12px; border-radius:999px; text-decoration:none; color:var(--text); font-weight:600; font-size:13px; white-space:nowrap; }
+  .gh:hover { border-color:var(--accent); }
+  main { padding:14px 0 40px; }
+  .privacy { display:flex; gap:10px; flex-wrap:wrap; align-items:center; border:1px solid #1f6f55; background:#0d2a22; color:#8ff0c8; padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:14px; }
+  .privacy .muted { color:#a7d8c5; }
+  .project-info { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; background:var(--panel2); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:12px 16px; margin-bottom:18px; }
+  .pi-label { display:inline-flex; align-items:center; gap:7px; font-size:0.72rem; font-weight:700; letter-spacing:0.12em; color:var(--muted); }
+  .pi-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,0.18); }
+  .pi-name { font-weight:700; font-size:1rem; }
+  .pi-role { margin:0; color:var(--muted); font-size:0.9rem; }
+  .pi-contact { margin-left:auto; font-size:0.9rem; font-weight:600; text-decoration:none; }
+  .pi-contact:hover { text-decoration:underline; }
+  @media (max-width: 640px) { .pi-contact { margin-left:0; } }
+  .tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin:8px 0 18px; flex-wrap:wrap; }
+  .tabs button { background:none; border:0; color:var(--muted); padding:10px 14px; font:inherit; font-weight:600; cursor:pointer; border-bottom:2px solid transparent; }
+  .tabs button[aria-selected="true"] { color:var(--text); border-bottom-color:var(--accent); }
+  section.panel-tab[hidden] { display:none; }
+  .card { background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; min-width:0; }
+  .card h2 { font-size:14px; margin:0 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .card h3 { font-size:15px; margin:14px 0 6px; }
+  .muted { color:var(--muted); }
+  .small { font-size:13px; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .field { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); min-width:160px; }
+  select, input[type=text], textarea { background:#080c1a; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; }
+  select { font-family:inherit; }
+  button.act { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--text); padding:7px 12px; }
+  button.act:hover { border-color:var(--accent); }
+  button.primary { background:linear-gradient(90deg,#3b82f6,#7c3aed); border-color:transparent; font-weight:700; }
+  .legend { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; border:1px solid transparent; }
+  .pill.PROXY { background:#0d2a22; color:#8ff0c8; border-color:#1f6f55; }
+  .pill.DIRECT { background:#332a0d; color:#fcd77a; border-color:#6b5514; }
+  .pill.ERROR { background:#3a1414; color:#fca5a5; border-color:#7f1d1d; }
+  .pill.SKIP { background:#1a2038; color:#9aa6c7; border-color:#2c365c; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:12px 0; }
+  .stat { background:#080c1a; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  @media (max-width: 640px) { .stats { grid-template-columns:repeat(2, 1fr); } }
+  .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; max-height:640px; }
+  table { border-collapse:separate; border-spacing:0; width:100%; font-size:12.5px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:center; white-space:nowrap; }
+  thead th { position:sticky; top:0; background:#121933; color:#c9d3f2; z-index:2; font-weight:600; vertical-align:bottom; }
+  thead th.case { writing-mode:vertical-rl; transform:rotate(180deg); height:170px; text-align:left; padding:8px 4px; }
+  tbody th { text-align:left; position:sticky; left:0; background:#0f152b; z-index:1; font-weight:600; }
+  thead th.corner { position:sticky; left:0; z-index:3; text-align:left; }
+  td.cell { cursor:pointer; font-weight:700; letter-spacing:.02em; }
+  td.PROXY { background:#0d2a22; color:#8ff0c8; }
+  td.DIRECT { background:#332a0d; color:#fcd77a; }
+  td.ERROR { background:#3a1414; color:#fca5a5; }
+  td.SKIP { color:#6f7a9c; font-weight:500; }
+  td.dim { opacity:.15; }
+  td.cell:hover, td.cell:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+  td small { display:block; font-weight:500; opacity:.85; }
+  #detail { margin-top:12px; background:#080c1a; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; white-space:pre-wrap; word-break:break-word; }
+  pre { margin:0; background:#080c1a; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12.5px; white-space:pre; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns:1fr; } }
+  ul.notes { margin:6px 0 0; padding-left:20px; }
+  ul.notes li { margin:4px 0; }
+  ul.notes li.warn::marker { color:var(--warn); }
+  .checks { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:6px 14px; }
+  .checks label { display:flex; gap:8px; align-items:center; font-size:14px; }
+  .checks label.missing { color:var(--muted); }
+  textarea { width:100%; min-height:150px; resize:vertical; }
+  .drop { border:1.5px dashed var(--line); border-radius:12px; padding:18px; text-align:center; cursor:pointer; }
+  .drop.over { border-color:var(--accent); background:#121933; }
+  .err { color:var(--bad); font-size:13px; min-height:1.2em; margin-top:6px; }
+  .ok { color:var(--ok); font-size:13px; }
+  .dest td, .dest th { text-align:left; }
+  footer.footer { border-top:1px solid var(--line); padding:20px 0; text-align:center; color:var(--muted); font-size:0.92rem; }
+  footer.footer p { margin:4px 0; }
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  @media (max-width: 860px) { .steps { grid-template-columns:1fr; } }
+  .step { background:#080c1a; border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .step b { color:var(--accent); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div>
+      <h1>Proxy<span>Env</span> Matrix</h1>
+      <p class="tagline">Runs the HTTP clients installed on your machine against local test proxies and shows which <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>ALL_PROXY</code> and <code>NO_PROXY</code> settings each client obeys, and which it silently ignores.</p>
+    </div>
+    <a class="gh" href="https://github.com/crz0614/proxyenv-matrix" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="privacy" role="note">
+    <strong>100% local.</strong>
+    <span>The CLI only talks to test servers on 127.0.0.1. This page reads reports in your browser and never uploads them.</span>
+  </div>
+
+  <aside class="project-info" aria-label="Project info">
+    <div class="pi-label"><span class="pi-dot" aria-hidden="true"></span>PROJECT INFO</div>
+    <div class="pi-name">Vesper Chen</div>
+    <p class="pi-role">Developer &amp; Maintainer of this project.</p>
+    <a class="pi-contact" href="mailto:chenruozhu0614@gmail.com">Contact: chenruozhu0614@gmail.com</a>
+  </aside>
+
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="true">Benchmark matrix</button>
+    <button role="tab" id="tab-load" aria-controls="panel-load" aria-selected="false">Load your report</button>
+    <button role="tab" id="tab-builder" aria-controls="panel-builder" aria-selected="false">Universal Proxy Env Builder</button>
+    <button role="tab" id="tab-how" aria-controls="panel-how" aria-selected="false">How it works</button>
+  </div>
+
+  <section class="panel-tab" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix">
+    <div class="card">
+      <h2>Report</h2>
+      <div class="controls">
+        <label class="field">Source
+          <select id="source"><option value="sample">Real benchmark from the author's Linux machine</option></select>
+        </label>
+        <label class="field">Client
+          <select id="f-client"><option value="">All clients</option></select>
+        </label>
+        <label class="field">Test group
+          <select id="f-group"><option value="">All tests</option><option value="env">Proxy environment variables</option><option value="noproxy">NO_PROXY rules</option></select>
+        </label>
+        <label class="field">Variable / rule
+          <select id="f-case"><option value="">All columns</option></select>
+        </label>
+        <label class="field">Highlight result
+          <select id="f-outcome"><option value="">Everything</option><option>PROXY</option><option>DIRECT</option><option>ERROR</option><option>SKIP</option></select>
+        </label>
+        <button class="act" id="reset" type="button">Reset filters</button>
+      </div>
+      <p class="muted small" id="meta"></p>
+      <div class="legend">
+        <span class="pill PROXY">PROXY · went through the test proxy</span>
+        <span class="pill DIRECT">DIRECT · bypassed the proxy</span>
+        <span class="pill ERROR">ERROR · neither side saw it</span>
+        <span class="pill SKIP">SKIP · client not installed</span>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="card" id="card-env">
+      <h2>Proxy environment variables</h2>
+      <p class="muted small">Each column sets only the listed variable(s). The destination is a non-loopback hostname, because some clients (Go) never proxy loopback addresses. Click a cell for evidence.</p>
+      <div class="table-wrap"><table id="t-env"></table></div>
+    </div>
+
+    <div class="card" id="card-noproxy">
+      <h2>NO_PROXY rules</h2>
+      <p class="muted small">Both <code>HTTP_PROXY</code> and <code>http_proxy</code> point at the test proxy, so a DIRECT result means the NO_PROXY rule was honored (or the client never proxies loopback). Baseline columns set no NO_PROXY.</p>
+      <div class="table-wrap"><table id="t-noproxy"></table></div>
+      <div id="detail" aria-live="polite">Click any cell to see the request evidence, exit code and client output.</div>
+    </div>
+
+    <div class="card">
+      <h2>Destinations used</h2>
+      <div class="table-wrap"><table class="dest" id="t-dest"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Universal config suggested for this report</h2>
+      <div class="grid2">
+        <div><h3>bash / zsh</h3><pre id="uc-bash"></pre></div>
+        <div><h3>PowerShell</h3><pre id="uc-ps"></pre></div>
+      </div>
+      <h3>Warnings</h3><ul class="notes" id="uc-warn"></ul>
+      <h3>Notes</h3><ul class="notes" id="uc-notes"></ul>
+    </div>
+  </section>
+
+  <section class="panel-tab" id="panel-load" role="tabpanel" aria-labelledby="tab-load" hidden>
+    <div class="card">
+      <h2>Visualize your own run</h2>
+      <p>Run <code>proxyenv-matrix --json &gt; report.json</code> on your machine, then drop the file here or paste the JSON below.</p>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a report JSON file">
+        <strong>Drop report.json here</strong>
+        <p class="muted small">or click to browse</p>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <h3>Or paste JSON</h3>
+      <textarea id="paste" spellcheck="false" placeholder='{"tool": "proxyenv-matrix", "clients": [...], "cases": [...], "results": [...]}'></textarea>
+      <div class="controls" style="margin-top:10px">
+        <button class="act primary" id="load-paste" type="button">Load pasted JSON</button>
+        <button class="act" id="load-sample" type="button">Back to the sample benchmark</button>
+      </div>
+      <div class="err" id="load-err" role="alert"></div>
+      <div class="ok" id="load-ok" role="status"></div>
+    </div>
+  </section>
+
+  <section class="panel-tab" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+    <div class="card">
+      <h2>Universal Proxy Env Builder</h2>
+      <p class="muted small">Pick the tools you use and the hosts that should bypass the proxy. The builder uses the measured behavior in the current report (<span id="builder-source"></span>) to generate settings that work across those tools and to warn about tools that ignore a setting.</p>
+      <h3>Proxy address</h3>
+      <div class="controls">
+        <label class="field" style="flex:1">Proxy URL
+          <input type="text" id="b-proxy" value="http://127.0.0.1:8080" spellcheck="false">
+        </label>
+        <label class="field">Shell
+          <select id="b-shell"><option value="bash">bash / zsh</option><option value="fish">fish</option><option value="powershell">PowerShell</option><option value="cmd">Windows cmd</option></select>
+        </label>
+      </div>
+      <h3>Tools</h3>
+      <div class="checks" id="b-tools"></div>
+      <h3>Bypass hosts (NO_PROXY)</h3>
+      <div class="controls">
+        <label class="field" style="flex:1">Comma-separated hosts
+          <input type="text" id="b-bypass" value="localhost,127.0.0.1,::1" spellcheck="false">
+        </label>
+      </div>
+      <h3 style="margin-top:16px">Generated settings</h3>
+      <pre id="b-out"></pre>
+      <div class="controls" style="margin-top:8px"><button class="act" id="b-copy" type="button" data-copy="b-out">Copy</button></div>
+      <h3>Warnings for the selected tools</h3>
+      <ul class="notes" id="b-warn"></ul>
+    </div>
+  </section>
+
+  <section class="panel-tab" id="panel-how" role="tabpanel" aria-labelledby="tab-how" hidden>
+    <div class="card">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><b>1. Local test servers</b><p class="small">Two forward proxies and two target servers (HTTP and HTTPS) bind 127.0.0.1 on ephemeral ports. The proxies record absolute-form HTTP requests and CONNECT tunnels.</p></div>
+        <div class="step"><b>2. Real clients</b><p class="small">Each installed client runs as a subprocess with a cleaned environment plus exactly the variables of one test case. Missing clients are marked SKIP.</p></div>
+        <div class="step"><b>3. Evidence</b><p class="small">If a test proxy saw the request, the result is PROXY. If the local target saw a request that no proxy relayed, the client silently went DIRECT. Relayed requests carry a secret marker so they are never mistaken for direct hits.</p></div>
+      </div>
+      <h3>Loopback vs. non-loopback destinations</h3>
+      <p class="small">NO_PROXY tests for <code>localhost</code> and <code>127.0.0.1</code> are strictly loopback: the local target witnesses every direct hit. Environment-variable tests use a non-loopback hostname so that clients which exempt loopback addresses are still measured. For those, the proxy answers the request itself and never forwards it, and DIRECT means the proxy was not contacted. On machines where <code>probe.localhost</code> does not resolve to loopback, subdomain NO_PROXY results use the same inference.</p>
+      <h3>Quickstart</h3>
+      <pre>pip install git+https://github.com/crz0614/proxyenv-matrix
+proxyenv-matrix                 # terminal matrix
+proxyenv-matrix --json          # machine-readable report
+proxyenv-matrix --html report.html</pre>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 ProxyEnv Matrix. Designed &amp; Developed by Vesper Chen. | Email: <a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a></p>
+  </div>
+</footer>
+
+<script id="sample-data" type="application/json">__SAMPLE_JSON__</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var sample = JSON.parse($("sample-data").textContent);
+  var reports = { sample: sample };
+  var current = "sample";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { selectTab(t); }); });
+
+  function index(report) {
+    var m = {};
+    report.results.forEach(function (r) { m[r.client + "\u0000" + r.case] = r; });
+    return m;
+  }
+
+  function fillFilters(report) {
+    var fc = $("f-client"), prev = fc.value;
+    fc.innerHTML = '<option value="">All clients</option>' + report.clients.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.label) + (c.available ? "" : " (SKIP)") + "</option>";
+    }).join("");
+    fc.value = prev;
+    if (fc.selectedIndex < 0) fc.value = "";
+    fillCases(report);
+  }
+  function fillCases(report) {
+    var group = $("f-group").value, fcase = $("f-case"), prev = fcase.value;
+    fcase.innerHTML = '<option value="">All columns</option>' + report.cases.filter(function (c) { return !group || c.group === group; }).map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.label) + "</option>";
+    }).join("");
+    fcase.value = prev;
+    if (fcase.selectedIndex < 0) fcase.value = "";
+  }
+
+  function renderTable(report, idx, group, tableId) {
+    var client = $("f-client").value, only = $("f-case").value, outcome = $("f-outcome").value;
+    var groupFilter = $("f-group").value;
+    var cases = report.cases.filter(function (c) { return c.group === group && (!groupFilter || c.group === groupFilter) && (!only || c.id === only); });
+    var clients = report.clients.filter(function (c) { return !client || c.id === client; });
+    var card = group === "env" ? $("card-env") : $("card-noproxy");
+    card.hidden = cases.length === 0;
+    var h = '<thead><tr><th class="corner">client</th>' + cases.map(function (c) { return '<th class="case" title="' + esc(JSON.stringify(c.env || {})) + '">' + esc(c.label) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    clients.forEach(function (cl) {
+      h += '<tr><th title="' + esc(cl.available ? cl.version : cl.skip_reason) + '">' + esc(cl.label) + "</th>";
+      cases.forEach(function (c) {
+        var r = idx[cl.id + "\u0000" + c.id];
+        var o = r ? r.outcome : "-";
+        var extra = "";
+        if (r && o === "PROXY" && r.detail && (r.detail.winner === "uppercase" || r.detail.winner === "lowercase")) extra = "<small>" + r.detail.winner + " won</small>";
+        if (r && o === "DIRECT" && r.detail && r.detail.witness === "inferred") extra = "<small>inferred</small>";
+        var dim = outcome && o !== outcome ? " dim" : "";
+        h += '<td class="cell ' + esc(o) + dim + '" tabindex="0" data-client="' + esc(cl.id) + '" data-case="' + esc(c.id) + '">' + esc(o) + extra + "</td>";
+      });
+      h += "</tr>";
+    });
+    $(tableId).innerHTML = h + "</tbody>";
+  }
+
+  function renderStats(report) {
+    var client = $("f-client").value, group = $("f-group").value, only = $("f-case").value;
+    var caseGroup = {};
+    report.cases.forEach(function (c) { caseGroup[c.id] = c.group; });
+    var counts = { PROXY: 0, DIRECT: 0, ERROR: 0, SKIP: 0 };
+    report.results.forEach(function (r) {
+      if (client && r.client !== client) return;
+      if (group && caseGroup[r.case] !== group) return;
+      if (only && r.case !== only) return;
+      counts[r.outcome] = (counts[r.outcome] || 0) + 1;
+    });
+    $("stats").innerHTML = ["PROXY", "DIRECT", "ERROR", "SKIP"].map(function (k) {
+      return '<div class="stat"><b>' + counts[k] + '</b><span>' + k + " cells</span></div>";
+    }).join("");
+  }
+
+  function renderMeta(report) {
+    var p = report.platform || {};
+    var found = report.clients.filter(function (c) { return c.available; }).map(function (c) { return c.label; });
+    var skipped = report.clients.filter(function (c) { return !c.available; }).map(function (c) { return c.label + " (" + c.skip_reason + ")"; });
+    $("meta").textContent = "Generated " + (report.generated_at || "?") + " · " + (p.system || "") + " " + (p.release || "") + " · " + (report.results.length) + " probes in " + (report.duration_seconds || "?") + " s · tested: " + found.join(", ") + (skipped.length ? " · skipped: " + skipped.join(", ") : "");
+    $("source").options[current === "sample" ? 0 : 1].textContent = current === "sample" ? "Real benchmark from the author's Linux machine" : $("source").options[1].textContent;
+  }
+
+  function renderDest(report) {
+    var d = report.destinations || {};
+    var h = "<thead><tr><th>host</th><th>resolved to</th><th>loopback</th><th>how DIRECT is decided</th></tr></thead><tbody>";
+    Object.keys(d).forEach(function (k) {
+      h += "<tr><td>" + esc(k) + "</td><td>" + esc((d[k].addresses || []).join(", ")) + "</td><td>" + (d[k].loopback ? "yes" : "no") + "</td><td>" + esc(d[k].direct_witness) + "</td></tr>";
+    });
+    $("t-dest").innerHTML = h + "</tbody>";
+  }
+
+  function list(el, items, warn) {
+    el.innerHTML = items && items.length ? items.map(function (x) { return '<li class="' + (warn ? "warn" : "") + '">' + esc(x) + "</li>"; }).join("") : "<li>None</li>";
+  }
+
+  function render() {
+    var report = reports[current];
+    var idx = index(report);
+    renderMeta(report);
+    renderStats(report);
+    renderTable(report, idx, "env", "t-env");
+    renderTable(report, idx, "noproxy", "t-noproxy");
+    renderDest(report);
+    var uc = report.universal_config || {};
+    $("uc-bash").textContent = uc.bash || "";
+    $("uc-ps").textContent = uc.powershell || "";
+    list($("uc-warn"), uc.warnings, true);
+    list($("uc-notes"), uc.notes, false);
+    renderBuilderTools(report);
+    buildSnippet();
+  }
+
+  function showDetail(td) {
+    var report = reports[current], idx = index(report);
+    var r = idx[td.dataset.client + "\u0000" + td.dataset.case];
+    if (!r) return;
+    var cl = report.clients.filter(function (c) { return c.id === r.client; })[0] || {};
+    var cs = report.cases.filter(function (c) { return c.id === r.case; })[0] || {};
+    var lines = [cl.label + "  ×  " + cs.label + "  →  " + r.outcome];
+    if (cs.env) lines.push("environment: " + (Object.keys(cs.env).map(function (k) { return k + "=" + cs.env[k]; }).join("  ") || "(none)"));
+    if (cs.host) lines.push("destination: " + cs.scheme + "://" + cs.host);
+    if (r.url) lines.push("url: " + r.url);
+    var d = r.detail || {};
+    if (d.via) lines.push("proxy saw: " + d.via.join(", ") + " on proxy " + (d.proxy || []).join(", "));
+    if (d.winner) lines.push("conflict winner: " + d.winner);
+    if (d.witness) lines.push("direct witness: " + d.witness);
+    if (d.note) lines.push("note: " + d.note);
+    if (d.exit_code !== undefined) lines.push("exit code: " + d.exit_code);
+    if (d.client_output) lines.push("client output: " + d.client_output);
+    $("detail").textContent = lines.join("\n");
+  }
+  ["t-env", "t-noproxy"].forEach(function (id) {
+    $(id).addEventListener("click", function (e) { var td = e.target.closest("td.cell"); if (td) showDetail(td); });
+    $(id).addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { var td = e.target.closest("td.cell"); if (td) { e.preventDefault(); showDetail(td); } } });
+  });
+
+  ["f-client", "f-outcome"].forEach(function (id) { $(id).addEventListener("change", render); });
+  $("f-group").addEventListener("change", function () { fillCases(reports[current]); render(); });
+  $("f-case").addEventListener("change", render);
+  $("reset").addEventListener("click", function () { $("f-client").value = ""; $("f-group").value = ""; $("f-outcome").value = ""; fillCases(reports[current]); $("f-case").value = ""; render(); });
+  $("source").addEventListener("change", function () { current = $("source").value; fillFilters(reports[current]); render(); });
+
+  // loading user reports
+  function validate(obj) {
+    if (!obj || typeof obj !== "object") throw new Error("The JSON is not an object.");
+    if (!Array.isArray(obj.clients) || !Array.isArray(obj.cases) || !Array.isArray(obj.results)) throw new Error("Expected a proxyenv-matrix report with clients, cases and results arrays.");
+    if (obj.tool && obj.tool !== "proxyenv-matrix") throw new Error("This JSON was produced by '" + obj.tool + "', not proxyenv-matrix.");
+    return obj;
+  }
+  function loadText(text, name) {
+    try {
+      var obj = validate(JSON.parse(text));
+      reports.user = obj;
+      current = "user";
+      var src = $("source");
+      if (src.options.length < 2) { var o = document.createElement("option"); o.value = "user"; src.appendChild(o); }
+      src.options[1].textContent = "Your report" + (name ? " (" + name + ")" : "");
+      src.value = "user";
+      $("load-err").textContent = "";
+      $("load-ok").textContent = "Loaded " + obj.results.length + " results. Opening the matrix.";
+      fillFilters(obj);
+      render();
+      selectTab($("tab-matrix"));
+    } catch (e) {
+      $("load-ok").textContent = "";
+      $("load-err").textContent = "Could not load report: " + e.message;
+    }
+  }
+  function readFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { loadText(String(reader.result), file.name); };
+    reader.onerror = function () { $("load-err").textContent = "Could not read the file."; };
+    reader.readAsText(file);
+  }
+  var drop = $("drop");
+  drop.addEventListener("click", function () { $("file").click(); });
+  drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
+  $("file").addEventListener("change", function () { readFile($("file").files[0]); });
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) readFile(e.dataTransfer.files[0]); });
+  $("load-paste").addEventListener("click", function () { loadText($("paste").value, "pasted"); });
+  $("load-sample").addEventListener("click", function () {
+    current = "sample"; $("source").value = "sample"; $("load-err").textContent = ""; $("load-ok").textContent = "";
+    fillFilters(sample); render(); selectTab($("tab-matrix"));
+  });
+
+  // builder
+  function renderBuilderTools(report) {
+    var box = $("b-tools");
+    var checked = {};
+    Array.prototype.forEach.call(box.querySelectorAll("input"), function (i) { checked[i.value] = i.checked; });
+    var had = box.querySelectorAll("input").length > 0;
+    box.innerHTML = report.clients.map(function (c) {
+      var on = had ? !!checked[c.id] : c.id !== "node-fetch";
+      return '<label class="' + (c.available ? "" : "missing") + '"><input type="checkbox" value="' + esc(c.id) + '"' + (on ? " checked" : "") + "> " + esc(c.label) + (c.available ? "" : ' <span class="small">(not in this report)</span>') + "</label>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("input"), function (i) { i.addEventListener("change", buildSnippet); });
+  }
+
+  function outcomeOf(report, client, kase) {
+    for (var i = 0; i < report.results.length; i++) {
+      var r = report.results[i];
+      if (r.client === client && r.case === kase) return r;
+    }
+    return null;
+  }
+
+  function buildSnippet() {
+    var report = reports[current];
+    $("builder-source").textContent = current === "sample" ? "sample benchmark" : "your loaded report";
+    var proxy = $("b-proxy").value.trim() || "http://127.0.0.1:8080";
+    var shell = $("b-shell").value;
+    var hosts = $("b-bypass").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var selected = Array.prototype.filter.call($("b-tools").querySelectorAll("input"), function (i) { return i.checked; }).map(function (i) { return i.value; });
+    var labels = {};
+    report.clients.forEach(function (c) { labels[c.id] = c.label; });
+    var noProxy = hosts.join(",");
+    var lines = [];
+    var vars = [["HTTP_PROXY", proxy], ["http_proxy", proxy], ["HTTPS_PROXY", proxy], ["https_proxy", proxy]];
+    if (hosts.length) { vars.push(["NO_PROXY", noProxy]); vars.push(["no_proxy", noProxy]); }
+    var wantNodeFlag = selected.indexOf("node-fetch") >= 0 || selected.indexOf("node-fetch-env-proxy") >= 0;
+    if (wantNodeFlag) vars.push(["NODE_USE_ENV_PROXY", "1"]);
+    vars.forEach(function (v) {
+      if (shell === "bash") lines.push("export " + v[0] + "=" + v[1]);
+      else if (shell === "fish") lines.push("set -gx " + v[0] + " " + v[1]);
+      else if (shell === "powershell") lines.push('$env:' + v[0] + ' = "' + v[1] + '"');
+      else lines.push("set " + v[0] + "=" + v[1]);
+    });
+    $("b-out").textContent = lines.join("\n");
+
+    var warns = [];
+    if (!selected.length) warns.push("Select at least one tool.");
+    selected.forEach(function (cid) {
+      var cl = report.clients.filter(function (c) { return c.id === cid; })[0];
+      if (cl && !cl.available) { warns.push(labels[cid] + " was not available when this report was generated, so its behavior is unknown here."); return; }
+      if (cid === "node-fetch") { warns.push("Node fetch (default) ignores proxy environment variables; NODE_USE_ENV_PROXY=1 is added so Node 22.21+ / 24+ reads them. Older Node versions need a proxy-aware agent such as undici's EnvHttpProxyAgent."); return; }
+      var probes = ["both_cases_http", "http_proxy_lower", "http_proxy_upper"].map(function (k) { return outcomeOf(report, cid, k); }).filter(Boolean);
+      if (probes.length && !probes.some(function (r) { return r.outcome === "PROXY"; })) warns.push(labels[cid] + " did not use the proxy in any environment-variable test.");
+      var up = outcomeOf(report, cid, "http_proxy_upper"), lo = outcomeOf(report, cid, "http_proxy_lower");
+      if (up && lo && up.outcome !== "PROXY" && lo.outcome === "PROXY") warns.push(labels[cid] + " ignores uppercase HTTP_PROXY; the lowercase http_proxy line covers it.");
+      if (up && lo && lo.outcome !== "PROXY" && up.outcome === "PROXY") warns.push(labels[cid] + " ignores lowercase http_proxy; the uppercase HTTP_PROXY line covers it.");
+    });
+    var base = {};
+    ["baseline_localhost", "baseline_ip"].forEach(function (b) {
+      selected.forEach(function (cid) { var r = outcomeOf(report, cid, b); if (r && r.outcome === "DIRECT") base[cid] = true; });
+    });
+    selected.forEach(function (cid) {
+      if (!base[cid]) return;
+      var ext = outcomeOf(report, cid, "http_proxy_lower");
+      if (ext && ext.outcome === "PROXY") warns.push(labels[cid] + " never proxies loopback destinations (localhost, 127.0.0.0/8), so NO_PROXY is not needed for them.");
+    });
+    hosts.forEach(function (h) {
+      if (h === "*") warns.push("NO_PROXY=* bypasses the proxy for every host, which disables proxying entirely.");
+      if (/^\*\./.test(h)) {
+        var ign = selected.filter(function (cid) { var r = outcomeOf(report, cid, "noproxy_wildcard_sub"); return r && r.outcome === "PROXY"; });
+        warns.push("Wildcard entry '" + h + "': '*.' prefixes are ignored by " + (ign.length ? ign.map(function (c) { return labels[c]; }).join(", ") : "some clients") + ". Use a leading dot (e.g. '" + h.slice(1) + "') or the bare domain instead.");
+      }
+      if (h.indexOf("/") > 0) {
+        var ign2 = selected.filter(function (cid) { var r = outcomeOf(report, cid, "noproxy_cidr"); return r && r.outcome === "PROXY"; });
+        if (ign2.length) warns.push("CIDR entry '" + h + "' is ignored by " + ign2.map(function (c) { return labels[c]; }).join(", ") + ".");
+      }
+      if (/^\./.test(h)) {
+        var ign3 = selected.filter(function (cid) { var r = outcomeOf(report, cid, "noproxy_leading_dot_sub"); return r && r.outcome === "PROXY"; });
+        if (ign3.length) warns.push("Leading-dot entry '" + h + "' is ignored by " + ign3.map(function (c) { return labels[c]; }).join(", ") + ".");
+      }
+    });
+    if (hosts.length && selected.indexOf("wget") >= 0) {
+      var w = outcomeOf(report, "wget", "noproxy_localhost"), wl = outcomeOf(report, "wget", "noproxy_upper_name");
+      if (w && wl && w.outcome === "PROXY" && wl.outcome === "DIRECT") warns.push("wget reads only lowercase no_proxy; both spellings are included.");
+    }
+    var seen = {};
+    warns = warns.filter(function (x) { if (seen[x]) return false; seen[x] = true; return true; });
+    list($("b-warn"), warns, true);
+  }
+  ["b-proxy", "b-bypass"].forEach(function (id) { $(id).addEventListener("input", buildSnippet); });
+  $("b-shell").addEventListener("change", buildSnippet);
+  $("b-copy").addEventListener("click", function () {
+    var text = $("b-out").textContent, b = $("b-copy");
+    function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = "Copy"; }, 1200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Copy failed"); });
+    else done("Copy failed");
+  });
+
+  fillFilters(sample);
+  render();
+})();
+</script>
+</body>
+</html>

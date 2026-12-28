@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proxyenv-matrix"
+version = "1.0.0"
+description = "Run your installed HTTP clients against local test proxies and see which proxy environment variables each one obeys or silently ignores."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Vesper Chen", email = "chenruozhu0614@gmail.com" }]
+keywords = ["proxy", "HTTP_PROXY", "NO_PROXY", "curl", "diagnostics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: Internet :: Proxy Servers",
+]
+
+[project.scripts]
+proxyenv-matrix = "proxyenv_matrix:main"
+
+[project.urls]
+Homepage = "https://crz0614.github.io/proxyenv-matrix/"
+Repository = "https://github.com/crz0614/proxyenv-matrix"
+
+[tool.setuptools]
+py-modules = ["proxyenv_matrix"]

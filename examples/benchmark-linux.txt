@@ -1,0 +1,90 @@
+Proxy environment variables
+---------------------------
+client                            | HTTP_PROXY | http_proxy | HTTPS_PROXY on http:// | ALL_PROXY | all_proxy | HTTP_PROXY=A vs http_proxy=B | HTTP_PROXY=http_proxy (same) | HTTPS_PROXY | https_proxy | http_proxy on https:// | ALL_PROXY on https:// | HTTPS_PROXY=A vs https_proxy=B | HTTPS_PROXY=https_proxy (same)
+----------------------------------+------------+------------+------------------------+-----------+-----------+------------------------------+------------------------------+-------------+-------------+------------------------+-----------------------+--------------------------------+-------------------------------
+curl                              |   DIRECT   |   PROXY    |         DIRECT         |   PROXY   |   PROXY   |          PROXY:LOW           |            PROXY             |    PROXY    |    PROXY    |         DIRECT         |         PROXY         |           PROXY:LOW            |             PROXY             
+wget                              |   DIRECT   |   PROXY    |         DIRECT         |   DIRECT  |   DIRECT  |          PROXY:LOW           |            PROXY             |    DIRECT   |    PROXY    |         DIRECT         |         DIRECT        |           PROXY:LOW            |             PROXY             
+git ls-remote                     |   DIRECT   |   PROXY    |         DIRECT         |   PROXY   |   PROXY   |          PROXY:LOW           |            PROXY             |    PROXY    |    PROXY    |         DIRECT         |         PROXY         |           PROXY:LOW            |             PROXY             
+Python urllib                     |   PROXY    |   PROXY    |         DIRECT         |   DIRECT  |   DIRECT  |          PROXY:LOW           |            PROXY             |    PROXY    |    PROXY    |         DIRECT         |         DIRECT        |           PROXY:LOW            |             PROXY             
+Python requests                   |   PROXY    |   PROXY    |         DIRECT         |   PROXY   |   PROXY   |          PROXY:LOW           |            PROXY             |    PROXY    |    PROXY    |         DIRECT         |         PROXY         |           PROXY:LOW            |             PROXY             
+Python httpx                      |    SKIP    |    SKIP    |          SKIP          |    SKIP   |    SKIP   |             SKIP             |             SKIP             |     SKIP    |     SKIP    |          SKIP          |          SKIP         |              SKIP              |              SKIP             
+Node fetch (default)              |   DIRECT   |   DIRECT   |         DIRECT         |   DIRECT  |   DIRECT  |            DIRECT            |            DIRECT            |    DIRECT   |    DIRECT   |         DIRECT         |         DIRECT        |             DIRECT             |             DIRECT            
+Node fetch (NODE_USE_ENV_PROXY=1) |   PROXY    |   PROXY    |         DIRECT         |   DIRECT  |   DIRECT  |          PROXY:LOW           |            PROXY             |    PROXY    |    PROXY    |         PROXY          |         DIRECT        |           PROXY:LOW            |             PROXY             
+Go net/http                       |   PROXY    |   PROXY    |         DIRECT         |   DIRECT  |   DIRECT  |           PROXY:UP           |            PROXY             |    PROXY    |    PROXY    |         DIRECT         |         DIRECT        |            PROXY:UP            |             PROXY             
+Ruby Net::HTTP                    |    SKIP    |    SKIP    |          SKIP          |    SKIP   |    SKIP   |             SKIP             |             SKIP             |     SKIP    |     SKIP    |          SKIP          |          SKIP         |              SKIP              |              SKIP             
+PHP curl/streams                  |    SKIP    |    SKIP    |          SKIP          |    SKIP   |    SKIP   |             SKIP             |             SKIP             |     SKIP    |     SKIP    |          SKIP          |          SKIP         |              SKIP              |              SKIP             
+npm                               |   PROXY    |   PROXY    |         PROXY          |   DIRECT  |   DIRECT  |           PROXY:UP           |            PROXY             |    PROXY    |    PROXY    |         DIRECT         |         DIRECT        |           PROXY:LOW            |             PROXY             
+pip                               |    SKIP    |    SKIP    |          SKIP          |    SKIP   |    SKIP   |             SKIP             |             SKIP             |     SKIP    |     SKIP    |          SKIP          |          SKIP         |              SKIP              |              SKIP             
+
+NO_PROXY rules
+--------------
+client                            | no NO_PROXY (localhost) | NO_PROXY=localhost | no NO_PROXY (127.0.0.1) | NO_PROXY=127.0.0.1 | NO_PROXY=.localhost (host localhost) | NO_PROXY=*.localhost (host localhost) | no NO_PROXY (probe.localhost) | NO_PROXY=.localhost (host probe.localhost) | NO_PROXY=*.localhost (host probe.localhost) | NO_PROXY=localhost (host probe.localhost) | NO_PROXY=* | NO_PROXY=127.0.0.0/8 | no_proxy=localhost (lowercase name) | no NO_PROXY (https 127.0.0.1) | NO_PROXY=127.0.0.0/8 (https) | NO_PROXY=* (https)
+----------------------------------+-------------------------+--------------------+-------------------------+--------------------+--------------------------------------+---------------------------------------+-------------------------------+--------------------------------------------+---------------------------------------------+-------------------------------------------+------------+----------------------+-------------------------------------+-------------------------------+------------------------------+-------------------
+curl                              |          PROXY          |       DIRECT       |          PROXY          |       DIRECT       |                DIRECT                |                 PROXY                 |             PROXY             |                   DIRECT                   |                    PROXY                    |                   DIRECT                  |   DIRECT   |        DIRECT        |                DIRECT               |             PROXY             |            DIRECT            |       DIRECT      
+wget                              |          PROXY          |       PROXY        |          PROXY          |       PROXY        |                PROXY                 |                 PROXY                 |             PROXY             |                   PROXY                    |                    PROXY                    |                   PROXY                   |   PROXY    |        PROXY         |                DIRECT               |             PROXY             |            PROXY             |       PROXY       
+git ls-remote                     |          PROXY          |       DIRECT       |          PROXY          |       DIRECT       |                DIRECT                |                 PROXY                 |             PROXY             |                   DIRECT                   |                    PROXY                    |                   DIRECT                  |   DIRECT   |        DIRECT        |                DIRECT               |             PROXY             |            DIRECT            |       DIRECT      
+Python urllib                     |          PROXY          |       DIRECT       |          PROXY          |       DIRECT       |                DIRECT                |                 PROXY                 |             PROXY             |                   DIRECT                   |                    PROXY                    |                   DIRECT                  |   DIRECT   |        PROXY         |                DIRECT               |             PROXY             |            PROXY             |       DIRECT      
+Python requests                   |          PROXY          |       DIRECT       |          PROXY          |       DIRECT       |                DIRECT                |                 PROXY                 |             PROXY             |                   DIRECT                   |                    PROXY                    |                   DIRECT                  |   DIRECT   |        DIRECT        |                DIRECT               |             PROXY             |            DIRECT            |       DIRECT      
+Python httpx                      |           SKIP          |        SKIP        |           SKIP          |        SKIP        |                 SKIP                 |                  SKIP                 |              SKIP             |                    SKIP                    |                     SKIP                    |                    SKIP                   |    SKIP    |         SKIP         |                 SKIP                |              SKIP             |             SKIP             |        SKIP       
+Node fetch (default)              |          DIRECT         |       DIRECT       |          DIRECT         |       DIRECT       |                DIRECT                |                 DIRECT                |             DIRECT            |                   DIRECT                   |                    DIRECT                   |                   DIRECT                  |   DIRECT   |        DIRECT        |                DIRECT               |             DIRECT            |            DIRECT            |       DIRECT      
+Node fetch (NODE_USE_ENV_PROXY=1) |          PROXY          |       DIRECT       |          PROXY          |       DIRECT       |                DIRECT                |                 DIRECT                |             PROXY             |                   DIRECT                   |                    DIRECT                   |                   DIRECT                  |   DIRECT   |        PROXY         |                DIRECT               |             PROXY             |            PROXY             |       DIRECT      
+Go net/http                       |          DIRECT         |       DIRECT       |          DIRECT         |       DIRECT       |                DIRECT                |                 DIRECT                |             PROXY             |                   DIRECT                   |                    DIRECT                   |                   DIRECT                  |   DIRECT   |        DIRECT        |                DIRECT               |             DIRECT            |            DIRECT            |       DIRECT      
+Ruby Net::HTTP                    |           SKIP          |        SKIP        |           SKIP          |        SKIP        |                 SKIP                 |                  SKIP                 |              SKIP             |                    SKIP                    |                     SKIP                    |                    SKIP                   |    SKIP    |         SKIP         |                 SKIP                |              SKIP             |             SKIP             |        SKIP       
+PHP curl/streams                  |           SKIP          |        SKIP        |           SKIP          |        SKIP        |                 SKIP                 |                  SKIP                 |              SKIP             |                    SKIP                    |                     SKIP                    |                    SKIP                   |    SKIP    |         SKIP         |                 SKIP                |              SKIP             |             SKIP             |        SKIP       
+npm                               |          PROXY          |       DIRECT       |          PROXY          |       DIRECT       |                DIRECT                |                 PROXY                 |             PROXY             |                   DIRECT                   |                    PROXY                    |                   DIRECT                  |   PROXY    |        PROXY         |                DIRECT               |             PROXY             |            PROXY             |       PROXY       
+pip                               |           SKIP          |        SKIP        |           SKIP          |        SKIP        |                 SKIP                 |                  SKIP                 |              SKIP             |                    SKIP                    |                     SKIP                    |                    SKIP                   |    SKIP    |         SKIP         |                 SKIP                |              SKIP             |             SKIP             |        SKIP       
+
+Skipped clients:
+  - Python httpx: python package 'httpx' not installed
+  - Ruby Net::HTTP: ruby not found
+  - PHP curl/streams: php not found
+  - pip: pip not installed for /usr/bin/python3
+
+Destinations:
+  - 127.0.0.1 -> 127.0.0.1 (loopback, direct hits witnessed by local target)
+  - example.test -> 198.18.128.5 (not loopback, DIRECT means the proxy was not contacted)
+  - localhost -> ::1, 127.0.0.1 (loopback, direct hits witnessed by local target)
+  - probe.localhost -> 198.18.128.13 (not loopback, DIRECT means the proxy was not contacted)
+
+Universal config (bash/zsh):
+# Same value in both spellings: some clients read only one of them.
+export HTTP_PROXY=http://PROXY_HOST:PROXY_PORT
+export http_proxy=http://PROXY_HOST:PROXY_PORT
+export HTTPS_PROXY=http://PROXY_HOST:PROXY_PORT
+export https_proxy=http://PROXY_HOST:PROXY_PORT
+# Plain names and IPs; avoid '*.' wildcards and CIDR unless every client honored them.
+export NO_PROXY=localhost,127.0.0.1,::1
+export no_proxy=localhost,127.0.0.1,::1
+# Node's built-in fetch and the env-proxy flag (Node 22.21+/24+).
+export NODE_USE_ENV_PROXY=1
+
+Universal config (PowerShell):
+# Same value in both spellings: some clients read only one of them.
+$env:HTTP_PROXY = "http://PROXY_HOST:PROXY_PORT"
+$env:http_proxy = "http://PROXY_HOST:PROXY_PORT"
+$env:HTTPS_PROXY = "http://PROXY_HOST:PROXY_PORT"
+$env:https_proxy = "http://PROXY_HOST:PROXY_PORT"
+$env:NO_PROXY = "localhost,127.0.0.1,::1"
+$env:no_proxy = "localhost,127.0.0.1,::1"
+$env:NODE_USE_ENV_PROXY = "1"
+
+Warnings:
+  ! Mixed-case conflict (HTTP_PROXY=A vs http_proxy=B): clients disagree (lowercase wins for curl, wget, git ls-remote, Python urllib, Python requests, Node fetch (NODE_USE_ENV_PROXY=1); uppercase wins for Go net/http, npm). Keep uppercase and lowercase values identical.
+  ! Mixed-case conflict (HTTPS_PROXY=A vs https_proxy=B): clients disagree (lowercase wins for curl, wget, git ls-remote, Python urllib, Python requests, Node fetch (NODE_USE_ENV_PROXY=1), npm; uppercase wins for Go net/http). Keep uppercase and lowercase values identical.
+  ! Node's built-in fetch ignored proxy environment variables unless NODE_USE_ENV_PROXY=1 was set.
+  ! NO_PROXY syntax 'localhost' was ignored by: wget.
+  ! NO_PROXY syntax '127.0.0.1' was ignored by: wget.
+  ! NO_PROXY syntax '.localhost' was ignored by: wget.
+  ! NO_PROXY syntax '*.localhost' was ignored by: curl, wget, git ls-remote, Python urllib, Python requests, npm.
+  ! NO_PROXY syntax '.localhost for a subdomain' was ignored by: wget.
+  ! NO_PROXY syntax '*.localhost for a subdomain' was ignored by: curl, wget, git ls-remote, Python urllib, Python requests, npm.
+  ! NO_PROXY syntax 'localhost for a subdomain' was ignored by: wget.
+  ! NO_PROXY syntax '*' was ignored by: wget, npm.
+  ! NO_PROXY syntax '127.0.0.0/8' was ignored by: wget, Python urllib, Node fetch (NODE_USE_ENV_PROXY=1), npm.
+  ! These clients ignored uppercase NO_PROXY but obeyed lowercase no_proxy: wget. Set both spellings.
+
+Notes:
+  - These clients ignored uppercase HTTP_PROXY but obeyed lowercase http_proxy: curl, wget, git ls-remote. Setting both spellings to the same value covers them.
+  - These clients never send loopback destinations (localhost, 127.0.0.0/8) through the proxy, even without NO_PROXY: Go net/http.
+
+HTML report written to examples/report.html

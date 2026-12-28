@@ -1,0 +1,5230 @@
+{
+  "tool": "proxyenv-matrix",
+  "version": "1.0.0",
+  "generated_at": "2026-12-28T15:49:29+00:00",
+  "platform": {
+    "system": "Linux",
+    "release": "6.12.115+",
+    "machine": "x86_64",
+    "python": "3.13.5"
+  },
+  "harness": {
+    "bind": "127.0.0.1 (+ ::1 for targets)",
+    "ports": "ephemeral (port 0)",
+    "ports_used": {
+      "http_proxy_a": 37549,
+      "http_proxy_b": 36437,
+      "target_http": 34501,
+      "target_https": 36907
+    },
+    "tls_error": null
+  },
+  "destinations": {
+    "127.0.0.1": {
+      "addresses": [
+        "127.0.0.1"
+      ],
+      "loopback": true,
+      "direct_witness": "local target server"
+    },
+    "example.test": {
+      "addresses": [
+        "198.18.128.5"
+      ],
+      "loopback": false,
+      "direct_witness": "inferred: proxy not contacted (name does not resolve to loopback here)"
+    },
+    "localhost": {
+      "addresses": [
+        "::1",
+        "127.0.0.1"
+      ],
+      "loopback": true,
+      "direct_witness": "local target server"
+    },
+    "probe.localhost": {
+      "addresses": [
+        "198.18.128.13"
+      ],
+      "loopback": false,
+      "direct_witness": "inferred: proxy not contacted (name does not resolve to loopback here)"
+    }
+  },
+  "clients": [
+    {
+      "id": "curl",
+      "label": "curl",
+      "available": true,
+      "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+      "skip_reason": ""
+    },
+    {
+      "id": "wget",
+      "label": "wget",
+      "available": true,
+      "version": "GNU Wget 1.25.0 built on linux-gnu.",
+      "skip_reason": ""
+    },
+    {
+      "id": "git",
+      "label": "git ls-remote",
+      "available": true,
+      "version": "git version 2.47.3",
+      "skip_reason": ""
+    },
+    {
+      "id": "python-urllib",
+      "label": "Python urllib",
+      "available": true,
+      "version": "Python 3.13.5",
+      "skip_reason": ""
+    },
+    {
+      "id": "python-requests",
+      "label": "Python requests",
+      "available": true,
+      "version": "requests 2.34.2",
+      "skip_reason": ""
+    },
+    {
+      "id": "python-httpx",
+      "label": "Python httpx",
+      "available": false,
+      "version": "",
+      "skip_reason": "python package 'httpx' not installed"
+    },
+    {
+      "id": "node-fetch",
+      "label": "Node fetch (default)",
+      "available": true,
+      "version": "Node v24.24.0",
+      "skip_reason": ""
+    },
+    {
+      "id": "node-fetch-env-proxy",
+      "label": "Node fetch (NODE_USE_ENV_PROXY=1)",
+      "available": true,
+      "version": "Node v24.24.0",
+      "skip_reason": ""
+    },
+    {
+      "id": "go",
+      "label": "Go net/http",
+      "available": true,
+      "version": "go version go1.27.3 linux/amd64",
+      "skip_reason": ""
+    },
+    {
+      "id": "ruby",
+      "label": "Ruby Net::HTTP",
+      "available": false,
+      "version": "",
+      "skip_reason": "ruby not found"
+    },
+    {
+      "id": "php",
+      "label": "PHP curl/streams",
+      "available": false,
+      "version": "",
+      "skip_reason": "php not found"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "available": true,
+      "version": "npm 11.21.2",
+      "skip_reason": ""
+    },
+    {
+      "id": "pip",
+      "label": "pip",
+      "available": false,
+      "version": "",
+      "skip_reason": "pip not installed for /usr/bin/python3"
+    }
+  ],
+  "cases": [
+    {
+      "id": "http_proxy_upper",
+      "group": "env",
+      "label": "HTTP_PROXY",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "HTTP_PROXY",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "http_proxy_lower",
+      "group": "env",
+      "label": "http_proxy",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "http_proxy",
+      "env": {
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "https_proxy_upper_for_http",
+      "group": "env",
+      "label": "HTTPS_PROXY on http://",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "HTTPS_PROXY",
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "all_proxy_upper",
+      "group": "env",
+      "label": "ALL_PROXY",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "ALL_PROXY",
+      "env": {
+        "ALL_PROXY": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "all_proxy_lower",
+      "group": "env",
+      "label": "all_proxy",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "all_proxy",
+      "env": {
+        "all_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "conflict_http",
+      "group": "env",
+      "label": "HTTP_PROXY=A vs http_proxy=B",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "conflict",
+      "conflict": true,
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:36437"
+      }
+    },
+    {
+      "id": "both_cases_http",
+      "group": "env",
+      "label": "HTTP_PROXY=http_proxy (same)",
+      "scheme": "http",
+      "host": "example.test",
+      "var": "both",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "https_proxy_upper",
+      "group": "env",
+      "label": "HTTPS_PROXY",
+      "scheme": "https",
+      "host": "example.test",
+      "var": "HTTPS_PROXY",
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "https_proxy_lower",
+      "group": "env",
+      "label": "https_proxy",
+      "scheme": "https",
+      "host": "example.test",
+      "var": "https_proxy",
+      "env": {
+        "https_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "http_proxy_lower_for_https",
+      "group": "env",
+      "label": "http_proxy on https://",
+      "scheme": "https",
+      "host": "example.test",
+      "var": "http_proxy",
+      "env": {
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "all_proxy_for_https",
+      "group": "env",
+      "label": "ALL_PROXY on https://",
+      "scheme": "https",
+      "host": "example.test",
+      "var": "ALL_PROXY",
+      "env": {
+        "ALL_PROXY": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "conflict_https",
+      "group": "env",
+      "label": "HTTPS_PROXY=A vs https_proxy=B",
+      "scheme": "https",
+      "host": "example.test",
+      "var": "conflict",
+      "conflict": true,
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549",
+        "https_proxy": "http://127.0.0.1:36437"
+      }
+    },
+    {
+      "id": "both_cases_https",
+      "group": "env",
+      "label": "HTTPS_PROXY=https_proxy (same)",
+      "scheme": "https",
+      "host": "example.test",
+      "var": "both",
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549",
+        "https_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "baseline_localhost",
+      "group": "noproxy",
+      "label": "no NO_PROXY (localhost)",
+      "scheme": "http",
+      "host": "localhost",
+      "rule": null,
+      "syntax": "baseline",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "noproxy_localhost",
+      "group": "noproxy",
+      "label": "NO_PROXY=localhost",
+      "scheme": "http",
+      "host": "localhost",
+      "rule": "localhost",
+      "syntax": "bare-name",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "localhost"
+      }
+    },
+    {
+      "id": "baseline_ip",
+      "group": "noproxy",
+      "label": "no NO_PROXY (127.0.0.1)",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "rule": null,
+      "syntax": "baseline",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "noproxy_ip",
+      "group": "noproxy",
+      "label": "NO_PROXY=127.0.0.1",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "rule": "127.0.0.1",
+      "syntax": "bare-ip",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "127.0.0.1"
+      }
+    },
+    {
+      "id": "noproxy_leading_dot",
+      "group": "noproxy",
+      "label": "NO_PROXY=.localhost (host localhost)",
+      "scheme": "http",
+      "host": "localhost",
+      "rule": ".localhost",
+      "syntax": "leading-dot",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": ".localhost"
+      }
+    },
+    {
+      "id": "noproxy_wildcard",
+      "group": "noproxy",
+      "label": "NO_PROXY=*.localhost (host localhost)",
+      "scheme": "http",
+      "host": "localhost",
+      "rule": "*.localhost",
+      "syntax": "wildcard",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "*.localhost"
+      }
+    },
+    {
+      "id": "baseline_subdomain",
+      "group": "noproxy",
+      "label": "no NO_PROXY (probe.localhost)",
+      "scheme": "http",
+      "host": "probe.localhost",
+      "rule": null,
+      "syntax": "baseline",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "noproxy_leading_dot_sub",
+      "group": "noproxy",
+      "label": "NO_PROXY=.localhost (host probe.localhost)",
+      "scheme": "http",
+      "host": "probe.localhost",
+      "rule": ".localhost",
+      "syntax": "leading-dot",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": ".localhost"
+      }
+    },
+    {
+      "id": "noproxy_wildcard_sub",
+      "group": "noproxy",
+      "label": "NO_PROXY=*.localhost (host probe.localhost)",
+      "scheme": "http",
+      "host": "probe.localhost",
+      "rule": "*.localhost",
+      "syntax": "wildcard",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "*.localhost"
+      }
+    },
+    {
+      "id": "noproxy_suffix_sub",
+      "group": "noproxy",
+      "label": "NO_PROXY=localhost (host probe.localhost)",
+      "scheme": "http",
+      "host": "probe.localhost",
+      "rule": "localhost",
+      "syntax": "suffix",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "localhost"
+      }
+    },
+    {
+      "id": "noproxy_star",
+      "group": "noproxy",
+      "label": "NO_PROXY=*",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "rule": "*",
+      "syntax": "universal",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "*"
+      }
+    },
+    {
+      "id": "noproxy_cidr",
+      "group": "noproxy",
+      "label": "NO_PROXY=127.0.0.0/8",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "rule": "127.0.0.0/8",
+      "syntax": "cidr",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "127.0.0.0/8"
+      }
+    },
+    {
+      "id": "noproxy_upper_name",
+      "group": "noproxy",
+      "label": "no_proxy=localhost (lowercase name)",
+      "scheme": "http",
+      "host": "localhost",
+      "rule": "localhost",
+      "syntax": "lowercase-name",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "no_proxy": "localhost"
+      }
+    },
+    {
+      "id": "baseline_https_ip",
+      "group": "noproxy",
+      "label": "no NO_PROXY (https 127.0.0.1)",
+      "scheme": "https",
+      "host": "127.0.0.1",
+      "rule": null,
+      "syntax": "baseline",
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549",
+        "https_proxy": "http://127.0.0.1:37549",
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549"
+      }
+    },
+    {
+      "id": "noproxy_https_cidr",
+      "group": "noproxy",
+      "label": "NO_PROXY=127.0.0.0/8 (https)",
+      "scheme": "https",
+      "host": "127.0.0.1",
+      "rule": "127.0.0.0/8",
+      "syntax": "cidr",
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549",
+        "https_proxy": "http://127.0.0.1:37549",
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "127.0.0.0/8"
+      }
+    },
+    {
+      "id": "noproxy_https_star",
+      "group": "noproxy",
+      "label": "NO_PROXY=* (https)",
+      "scheme": "https",
+      "host": "127.0.0.1",
+      "rule": "*",
+      "syntax": "universal",
+      "env": {
+        "HTTPS_PROXY": "http://127.0.0.1:37549",
+        "https_proxy": "http://127.0.0.1:37549",
+        "HTTP_PROXY": "http://127.0.0.1:37549",
+        "http_proxy": "http://127.0.0.1:37549",
+        "NO_PROXY": "*"
+      }
+    }
+  ],
+  "results": [
+    {
+      "client": "curl",
+      "case": "http_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 52,
+        "client_output": "curl: (52) Empty reply from server"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 52,
+        "client_output": "curl: (52) Empty reply from server"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "all_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "all_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 56,
+        "client_output": "curl: (56) CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 56,
+        "client_output": "curl: (56) CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 35,
+        "client_output": "curl: (35) Send failure: Broken pipe"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "all_proxy_for_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 56,
+        "client_output": "curl: (56) CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 56,
+        "client_output": "curl: (56) CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 56,
+        "client_output": "curl: (56) CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_wildcard",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_cidr",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_https_cidr",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "curl",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "wget",
+      "case": "http_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "all_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "all_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "https_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "all_proxy_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 4
+      }
+    },
+    {
+      "client": "wget",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_leading_dot",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_wildcard",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_suffix_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_star",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_cidr",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_https_cidr",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "wget",
+      "case": "noproxy_https_star",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "client": "git",
+      "case": "http_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'http://example.test:34501/t559ead08de84/': Empty reply from server"
+      }
+    },
+    {
+      "client": "git",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://example.test:34501/t292861afff69/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'http://example.test:34501/tea26b62de9b7/': Empty reply from server"
+      }
+    },
+    {
+      "client": "git",
+      "case": "all_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://example.test:34501/te258b78dae63/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "all_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://example.test:34501/t00ba3e0c9751/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://example.test:34501/tbba4ffb0fbd5/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://example.test:34501/tfe0a720d80fd/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'https://example.test:36907/t952a6aa1be97/': CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "git",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'https://example.test:36907/ta0069e29767d/': CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "git",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'https://example.test:36907/t49237c154b26/': GnuTLS, handshake failed: The TLS connection was non-properly terminated."
+      }
+    },
+    {
+      "client": "git",
+      "case": "all_proxy_for_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'https://example.test:36907/t25c308bb33c9/': CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "git",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'https://example.test:36907/t227973bb7a8b/': CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "git",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: unable to access 'https://example.test:36907/t94d7b7789cd5/': CONNECT tunnel failed, response 502"
+      }
+    },
+    {
+      "client": "git",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://localhost:34501/te2a69c8be2af/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://localhost:34501/tb555d95ffa49/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://127.0.0.1:34501/t8cef52421fcd/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://127.0.0.1:34501/t7dc8701fcd14/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://localhost:34501/tb3c3fea8d7f3/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_wildcard",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://localhost:34501/t7bdee639171a/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://probe.localhost:34501/t729c971847b7/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://probe.localhost:34501/tae8b0a5d9512/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: http://probe.localhost:34501/t47e352bcc411/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://probe.localhost:34501/t87ad9ab698a1/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://127.0.0.1:34501/t588779c60a3c/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_cidr",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://127.0.0.1:34501/t05ed9aac31f3/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: http://localhost:34501/tc9c116cf90a7/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 128,
+        "client_output": "fatal: https://127.0.0.1:36907/t382ce38b4a9b/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_https_cidr",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: https://127.0.0.1:36907/t24fc7918631a/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "git",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 128,
+        "client_output": "fatal: https://127.0.0.1:36907/tfe067ae7dba6/info/refs not valid: is this a git repository?"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "http_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "RemoteDisconnected('Remote end closed connection without response')"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "all_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "RemoteDisconnected('Remote end closed connection without response')"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "all_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "RemoteDisconnected('Remote end closed connection without response')"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)'))"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "all_proxy_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)'))"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 1,
+        "client_output": "URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_wildcard",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "RemoteDisconnected('Remote end closed connection without response')"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "RemoteDisconnected('Remote end closed connection without response')"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_cidr",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_https_cidr",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-urllib",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "http_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "all_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "all_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='example.test', port=36907): Max retries exceeded with url: /t1ce7ab3a8a00 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 502 Bad Gateway')))\"))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='example.test', port=36907): Max retries exceeded with url: /t210f8e8d6fcf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 502 Bad Gateway')))\"))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='example.test', port=36907): Max retries exceeded with url: /td1b2b82f0f8f (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)')))\"))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "all_proxy_for_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='example.test', port=36907): Max retries exceeded with url: /tdc146ed1b34c (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 502 Bad Gateway')))\"))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 1,
+        "client_output": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='example.test', port=36907): Max retries exceeded with url: /t23517af1d90c (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 502 Bad Gateway')))\"))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='example.test', port=36907): Max retries exceeded with url: /t325762a94b91 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 502 Bad Gateway')))\"))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_wildcard",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_cidr",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_https_cidr",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-requests",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "http_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "http_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "all_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "all_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "conflict_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "both_cases_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "https_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "https_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "all_proxy_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "conflict_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "both_cases_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "baseline_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "baseline_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_leading_dot",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_wildcard",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "baseline_subdomain",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_suffix_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_upper_name",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "baseline_https_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_https_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "python-httpx",
+      "case": "noproxy_https_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "python package 'httpx' not installed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "http_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "http_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "all_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "all_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "conflict_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "both_cases_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "https_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "https_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "all_proxy_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "conflict_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "both_cases_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "baseline_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "baseline_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_wildcard",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "baseline_subdomain",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_cidr",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "baseline_https_ip",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "(node:540637) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_https_cidr",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "(node:540648) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      }
+    },
+    {
+      "client": "node-fetch",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "(node:540661) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "http_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "all_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "all_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "all_proxy_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nError: Client network socket disconnected before secure TLS connection was established"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Error: Request was cancelled."
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_wildcard",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "SocketError: other side closed"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_cidr",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "(node:541039) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_https_cidr",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "(node:541051) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      }
+    },
+    {
+      "client": "node-fetch-env-proxy",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "(node:541063) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      }
+    },
+    {
+      "client": "go",
+      "case": "http_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"http://example.test:34501/t06c41165d46d\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "all_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"http://example.test:34501/t1ef7e34ea01f\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "all_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"http://example.test:34501/tc19f296c56bb\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "uppercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Get \"https://example.test:36907/t225315b23f6c\": Bad Gateway"
+      }
+    },
+    {
+      "client": "go",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Get \"https://example.test:36907/t89f96804d965\": Bad Gateway"
+      }
+    },
+    {
+      "client": "go",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"https://example.test:36907/tba33102153b6\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "all_proxy_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"https://example.test:36907/tb1f812cb2e0b\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "uppercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Get \"https://example.test:36907/t6ed329a46c1a\": Bad Gateway"
+      }
+    },
+    {
+      "client": "go",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "Get \"https://example.test:36907/tdf6c9e1d25ff\": Bad Gateway"
+      }
+    },
+    {
+      "client": "go",
+      "case": "baseline_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "baseline_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_wildcard",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"http://probe.localhost:34501/t7d34b73297f3\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"http://probe.localhost:34501/td52d06dcaa8c\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "Get \"http://probe.localhost:34501/t90ff8aaf04ff\": EOF"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_star",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_cidr",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "baseline_https_ip",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_https_cidr",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "go",
+      "case": "noproxy_https_star",
+      "outcome": "DIRECT",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 0,
+        "client_output": "200"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "http_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "http_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "all_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "all_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "conflict_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "both_cases_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "https_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "https_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "all_proxy_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "conflict_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "both_cases_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "baseline_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "baseline_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_leading_dot",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_wildcard",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "baseline_subdomain",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_suffix_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_upper_name",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "baseline_https_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_https_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "ruby",
+      "case": "noproxy_https_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "ruby not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "http_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "http_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "all_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "all_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "conflict_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "both_cases_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "https_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "https_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "all_proxy_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "conflict_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "both_cases_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "baseline_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "baseline_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_leading_dot",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_wildcard",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "baseline_subdomain",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_suffix_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_upper_name",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "baseline_https_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_https_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "php",
+      "case": "noproxy_https_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "php not found"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "http_proxy_upper",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://example.test:34501/td165517175bc/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "http_proxy_lower",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://example.test:34501/tbdde4f66fe51/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://example.test:34501/t90df7bda983a/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "all_proxy_upper",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "all_proxy_lower",
+      "outcome": "DIRECT",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "conflict_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "winner": "uppercase",
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://example.test:34501/tef0f0278046c/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "both_cases_http",
+      "outcome": "PROXY",
+      "url": "http://example.test:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://example.test:34501/t32f2817bf46d/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "https_proxy_upper",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code E502\nnpm error 502 Bad Gateway - GET https://example.test:36907/t6d8b5a77adea/proxyenv-matrix-probe\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "https_proxy_lower",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code E502\nnpm error 502 Bad Gateway - GET https://example.test:36907/tc57a890a4958/proxyenv-matrix-probe\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "all_proxy_for_https",
+      "outcome": "DIRECT",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "conflict_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "winner": "lowercase",
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "B"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code E502\nnpm error 502 Bad Gateway - GET https://example.test:36907/t6b736feefb31/proxyenv-matrix-probe\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "both_cases_https",
+      "outcome": "PROXY",
+      "url": "https://example.test:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code E502\nnpm error 502 Bad Gateway - GET https://example.test:36907/td5d98e42d9f8/proxyenv-matrix-probe\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "baseline_localhost",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://localhost:34501/t40c438859c79/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_localhost",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://localhost:34501/t21b569eddbfa/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "baseline_ip",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://127.0.0.1:34501/t955cd4af8525/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_ip",
+      "outcome": "DIRECT",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://127.0.0.1:34501/t49054ff846e2/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_leading_dot",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://localhost:34501/te715da4e0fa6/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_wildcard",
+      "outcome": "PROXY",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://localhost:34501/tc495307d16fe/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "baseline_subdomain",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://probe.localhost:34501/t0b2b37c4ce3d/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "PROXY",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://probe.localhost:34501/t9472086d617f/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_suffix_sub",
+      "outcome": "DIRECT",
+      "url": "http://probe.localhost:34501/<token>",
+      "detail": {
+        "witness": "inferred",
+        "note": "proxy was not contacted; the destination name does not resolve to loopback on this machine, so the direct attempt could not reach the local target",
+        "exit_code": 1,
+        "client_output": "ity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_star",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://127.0.0.1:34501/t565216ff439a/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_cidr",
+      "outcome": "PROXY",
+      "url": "http://127.0.0.1:34501/<token>",
+      "detail": {
+        "via": [
+          "forward"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://127.0.0.1:34501/tad39d60d4f3e/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_upper_name",
+      "outcome": "DIRECT",
+      "url": "http://localhost:34501/<token>",
+      "detail": {
+        "witness": "target",
+        "exit_code": 1,
+        "client_output": "npm error code FETCH_ERROR\nnpm error errno FETCH_ERROR\nnpm error invalid json response body at http://localhost:34501/te76e1ae240b0/proxyenv-matrix-probe reason: Unexpected token 'p', \"proxyenv-m\"... is not valid JSON\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "baseline_https_ip",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": " errno DEPTH_ZERO_SELF_SIGNED_CERT\nnpm error request to https://127.0.0.1:36907/tfae066689bf9/proxyenv-matrix-probe failed, reason: self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_https_cidr",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": " errno DEPTH_ZERO_SELF_SIGNED_CERT\nnpm error request to https://127.0.0.1:36907/t59b23e61021b/proxyenv-matrix-probe failed, reason: self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "npm",
+      "case": "noproxy_https_star",
+      "outcome": "PROXY",
+      "url": "https://127.0.0.1:36907/<token>",
+      "detail": {
+        "via": [
+          "CONNECT"
+        ],
+        "proxy": [
+          "A"
+        ],
+        "exit_code": 1,
+        "client_output": " errno DEPTH_ZERO_SELF_SIGNED_CERT\nnpm error request to https://127.0.0.1:36907/t0645210f4eec/proxyenv-matrix-probe failed, reason: self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca\nnpm error Log files were not written due to the config logs-max=0"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "http_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "http_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "https_proxy_upper_for_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "all_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "all_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "conflict_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "both_cases_http",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "https_proxy_upper",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "https_proxy_lower",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "http_proxy_lower_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "all_proxy_for_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "conflict_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "both_cases_https",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "baseline_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_localhost",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "baseline_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_leading_dot",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_wildcard",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "baseline_subdomain",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_leading_dot_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_wildcard_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_suffix_sub",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_upper_name",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "baseline_https_ip",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_https_cidr",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    },
+    {
+      "client": "pip",
+      "case": "noproxy_https_star",
+      "outcome": "SKIP",
+      "detail": {
+        "note": "pip not installed for /usr/bin/python3"
+      }
+    }
+  ],
+  "duration_seconds": 46.48,
+  "universal_config": {
+    "proxy_placeholder": "http://PROXY_HOST:PROXY_PORT",
+    "bash": "# Same value in both spellings: some clients read only one of them.\nexport HTTP_PROXY=http://PROXY_HOST:PROXY_PORT\nexport http_proxy=http://PROXY_HOST:PROXY_PORT\nexport HTTPS_PROXY=http://PROXY_HOST:PROXY_PORT\nexport https_proxy=http://PROXY_HOST:PROXY_PORT\n# Plain names and IPs; avoid '*.' wildcards and CIDR unless every client honored them.\nexport NO_PROXY=localhost,127.0.0.1,::1\nexport no_proxy=localhost,127.0.0.1,::1\n# Node's built-in fetch and the env-proxy flag (Node 22.21+/24+).\nexport NODE_USE_ENV_PROXY=1",
+    "powershell": "# Same value in both spellings: some clients read only one of them.\n$env:HTTP_PROXY = \"http://PROXY_HOST:PROXY_PORT\"\n$env:http_proxy = \"http://PROXY_HOST:PROXY_PORT\"\n$env:HTTPS_PROXY = \"http://PROXY_HOST:PROXY_PORT\"\n$env:https_proxy = \"http://PROXY_HOST:PROXY_PORT\"\n$env:NO_PROXY = \"localhost,127.0.0.1,::1\"\n$env:no_proxy = \"localhost,127.0.0.1,::1\"\n$env:NODE_USE_ENV_PROXY = \"1\"",
+    "proxy_capable_clients": [
+      "curl",
+      "wget",
+      "git",
+      "python-urllib",
+      "python-requests",
+      "node-fetch-env-proxy",
+      "go",
+      "npm"
+    ],
+    "clients_never_proxied": [
+      "node-fetch"
+    ],
+    "loopback_exempt_clients": [
+      "go"
+    ],
+    "noproxy_support": {
+      "noproxy_localhost": {
+        "rule": "localhost",
+        "honored": [
+          "curl",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "ignored": [
+          "wget"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_ip": {
+        "rule": "127.0.0.1",
+        "honored": [
+          "curl",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "ignored": [
+          "wget"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_leading_dot": {
+        "rule": ".localhost",
+        "honored": [
+          "curl",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "ignored": [
+          "wget"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_wildcard": {
+        "rule": "*.localhost",
+        "honored": [
+          "node-fetch-env-proxy"
+        ],
+        "ignored": [
+          "curl",
+          "wget",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "npm"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_leading_dot_sub": {
+        "rule": ".localhost for a subdomain",
+        "honored": [
+          "curl",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "ignored": [
+          "wget"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_wildcard_sub": {
+        "rule": "*.localhost for a subdomain",
+        "honored": [
+          "node-fetch-env-proxy"
+        ],
+        "ignored": [
+          "curl",
+          "wget",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "npm"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_suffix_sub": {
+        "rule": "localhost for a subdomain",
+        "honored": [
+          "curl",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "ignored": [
+          "wget"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_star": {
+        "rule": "*",
+        "honored": [
+          "curl",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy"
+        ],
+        "ignored": [
+          "wget",
+          "npm"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_cidr": {
+        "rule": "127.0.0.0/8",
+        "honored": [
+          "curl",
+          "git",
+          "python-requests"
+        ],
+        "ignored": [
+          "wget",
+          "python-urllib",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "not_applicable": [
+          "go"
+        ]
+      },
+      "noproxy_upper_name": {
+        "rule": "lowercase no_proxy",
+        "honored": [
+          "curl",
+          "wget",
+          "git",
+          "python-urllib",
+          "python-requests",
+          "node-fetch-env-proxy",
+          "npm"
+        ],
+        "ignored": [],
+        "not_applicable": [
+          "go"
+        ]
+      }
+    },
+    "warnings": [
+      "Mixed-case conflict (HTTP_PROXY=A vs http_proxy=B): clients disagree (lowercase wins for curl, wget, git ls-remote, Python urllib, Python requests, Node fetch (NODE_USE_ENV_PROXY=1); uppercase wins for Go net/http, npm). Keep uppercase and lowercase values identical.",
+      "Mixed-case conflict (HTTPS_PROXY=A vs https_proxy=B): clients disagree (lowercase wins for curl, wget, git ls-remote, Python urllib, Python requests, Node fetch (NODE_USE_ENV_PROXY=1), npm; uppercase wins for Go net/http). Keep uppercase and lowercase values identical.",
+      "Node's built-in fetch ignored proxy environment variables unless NODE_USE_ENV_PROXY=1 was set.",
+      "NO_PROXY syntax 'localhost' was ignored by: wget.",
+      "NO_PROXY syntax '127.0.0.1' was ignored by: wget.",
+      "NO_PROXY syntax '.localhost' was ignored by: wget.",
+      "NO_PROXY syntax '*.localhost' was ignored by: curl, wget, git ls-remote, Python urllib, Python requests, npm.",
+      "NO_PROXY syntax '.localhost for a subdomain' was ignored by: wget.",
+      "NO_PROXY syntax '*.localhost for a subdomain' was ignored by: curl, wget, git ls-remote, Python urllib, Python requests, npm.",
+      "NO_PROXY syntax 'localhost for a subdomain' was ignored by: wget.",
+      "NO_PROXY syntax '*' was ignored by: wget, npm.",
+      "NO_PROXY syntax '127.0.0.0/8' was ignored by: wget, Python urllib, Node fetch (NODE_USE_ENV_PROXY=1), npm.",
+      "These clients ignored uppercase NO_PROXY but obeyed lowercase no_proxy: wget. Set both spellings."
+    ],
+    "notes": [
+      "These clients ignored uppercase HTTP_PROXY but obeyed lowercase http_proxy: curl, wget, git ls-remote. Setting both spellings to the same value covers them.",
+      "These clients never send loopback destinations (localhost, 127.0.0.0/8) through the proxy, even without NO_PROXY: Go net/http."
+    ]
+  }
+}
