@@ -1309,7 +1309,8 @@ th,td{border-bottom:1px solid #243056;padding:6px 8px;text-align:center;white-sp
 th{background:#121933;color:#c9d3f2} tbody th{text-align:left}
 td.PROXY{background:#0d2a22;color:#8ff0c8} td.DIRECT{background:#332a0d;color:#fcd77a}
 td.ERROR{background:#3a1414;color:#fca5a5} td.SKIP{color:#7c87a8}
-pre{background:#080c1a;border:1px solid #243056;border-radius:8px;padding:12px;overflow:auto}
+pre{background:#080c1a;border:1px solid #243056;border-radius:8px;padding:12px;overflow:auto;max-width:100%%;overflow-x:auto}
+main{min-width:0;max-width:100%%}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 button{background:#121933;color:#e6eaf5;border:1px solid #243056;border-radius:8px;padding:6px 10px;cursor:pointer}
 button[aria-pressed=true]{border-color:#6ea8fe}
@@ -1340,6 +1341,15 @@ document.querySelectorAll('#filters button').forEach(function(b){b.addEventListe
        warn, notes, data)
 
 
+def known_client_ids():
+    """All client ids the matrix knows about, whether or not they are installed."""
+    workdir = tempfile.mkdtemp(prefix="proxyenv-matrix-work-")
+    try:
+        return [c.id for c in detect_clients(workdir)]
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="proxyenv-matrix",
@@ -1356,6 +1366,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     only = [c.strip() for c in args.clients.split(",") if c.strip()] if args.clients else None
+    if only is not None:
+        known = known_client_ids()
+        unknown = [c for c in only if c not in known]
+        if unknown or not only:
+            if unknown:
+                sys.stderr.write("proxyenv-matrix: error: unknown client id(s): %s\n" % ", ".join(unknown))
+            else:
+                sys.stderr.write("proxyenv-matrix: error: --clients was given but no client ids were listed\n")
+            sys.stderr.write("valid client ids: %s\n" % ", ".join(known))
+            return 2
     if args.list_clients:
         workdir = tempfile.mkdtemp(prefix="proxyenv-matrix-work-")
         try:
@@ -1368,8 +1388,13 @@ def main(argv=None):
 
     report = run_matrix(only=only, timeout=args.timeout, external_host=args.external_host)
     if args.html:
-        with open(args.html, "w", encoding="utf-8") as fh:
-            fh.write(render_html(report))
+        try:
+            with open(args.html, "w", encoding="utf-8") as fh:
+                fh.write(render_html(report))
+        except OSError as exc:
+            sys.stderr.write("proxyenv-matrix: error: cannot write HTML report to %s: %s\n"
+                             % (args.html, exc.strerror or exc))
+            return 2
     if args.json:
         json.dump(report, sys.stdout, indent=2)
         sys.stdout.write("\n")

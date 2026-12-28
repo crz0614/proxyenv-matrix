@@ -292,5 +292,38 @@ class CliTests(unittest.TestCase):
         self.assertNotIn("\033[", out)
 
 
+class CliValidationTests(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, os.path.join(ROOT, "proxyenv_matrix.py"), *args],
+                              cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
+
+    def test_unknown_client_id_is_an_error(self):
+        p = self.run_cli("--clients", "no-such-client", "--no-color")
+        self.assertEqual(p.returncode, 2)
+        err = p.stderr.decode()
+        self.assertIn("unknown client id(s): no-such-client", err)
+        self.assertIn("valid client ids:", err)
+        self.assertIn("curl", err)
+        self.assertNotIn("Traceback", err)
+        self.assertEqual(p.stdout.decode().strip(), "")
+
+    def test_unknown_client_id_mixed_with_known_is_an_error(self):
+        p = self.run_cli("--clients", "curl,bogus", "--list-clients")
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("bogus", p.stderr.decode())
+
+    def test_html_missing_parent_directory_is_a_clean_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = os.path.join(d, "does-not-exist", "report.html")
+            p = self.run_cli("--clients", "curl", "--html", target, "--no-color")
+            self.assertEqual(p.returncode, 2)
+            err = p.stderr.decode()
+            self.assertIn("cannot write HTML report", err)
+            self.assertIn(target, err)
+            self.assertNotIn("Traceback", err)
+            self.assertEqual(len([l for l in err.splitlines() if l.strip()]), 1)
+            self.assertFalse(os.path.exists(target))
+
+
 if __name__ == "__main__":
     unittest.main()
