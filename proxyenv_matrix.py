@@ -1300,24 +1300,32 @@ def render_html(report):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProxyEnv Matrix report</title>
 <style>
-body{font:14px/1.5 ui-sans-serif,system-ui,sans-serif;margin:0;background:#0b1020;color:#e6eaf5}
-main{max-width:1400px;margin:0 auto;padding:24px}
-h1{margin:0 0 4px} .muted{color:#9aa6c7}
-.wrap{overflow:auto;border:1px solid #243056;border-radius:10px;margin:12px 0 24px}
-table{border-collapse:collapse;width:100%%;font-size:12.5px}
-th,td{border-bottom:1px solid #243056;padding:6px 8px;text-align:center;white-space:nowrap}
-th{background:#121933;color:#c9d3f2} tbody th{text-align:left}
-td.PROXY{background:#0d2a22;color:#8ff0c8} td.DIRECT{background:#332a0d;color:#fcd77a}
-td.ERROR{background:#3a1414;color:#fca5a5} td.SKIP{color:#7c87a8}
-pre{background:#080c1a;border:1px solid #243056;border-radius:8px;padding:12px;overflow:auto;max-width:100%%;overflow-x:auto}
-main{min-width:0;max-width:100%%}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button{background:#121933;color:#e6eaf5;border:1px solid #243056;border-radius:8px;padding:6px 10px;cursor:pointer}
-button[aria-pressed=true]{border-color:#6ea8fe}
-footer{border-top:1px solid #243056;padding:16px;text-align:center;color:#9aa6c7}
-</style></head><body><main>
-<h1>ProxyEnv Matrix report</h1>
-<p class="muted">Generated %s · %s · proxyenv-matrix %s</p>
+:root{--forest:#1F3329;--forest-deep:#13261D;--green:#344E41;--green-soft:#4E665A;--stone:#DAD7CD;--cream:#F3F0E8;--white:#FBFAF7;--sage:#B5C49C;--lime:#C5F06A}
+*{box-sizing:border-box}
+body{font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:var(--stone);color:var(--green);overflow-x:clip}
+header.top{background:var(--forest);color:#F2F0EA;padding:40px 0 72px}
+header.top .inner,main,footer .inner{max-width:1240px;margin:0 auto;padding:0 20px}
+.eyebrow{font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{margin:0 0 6px;font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;font-weight:800}
+.muted{color:rgba(218,215,205,.8)}
+main{margin-top:-40px;min-width:0;max-width:100%%}
+section.card{background:var(--cream);border:1px solid rgba(52,78,65,.06);border-radius:22px;padding:22px;margin:0 0 18px;box-shadow:0 18px 40px -28px rgba(19,38,29,.35)}
+h2{font:500 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--green-soft);margin:0 0 14px}
+.wrap{overflow:auto;border:1px solid rgba(52,78,65,.12);border-radius:16px;background:var(--white);max-width:100%%}
+table{border-collapse:separate;border-spacing:0;width:100%%;font-size:12.5px}
+th,td{border-bottom:1px solid rgba(52,78,65,.08);padding:8px;text-align:center;white-space:nowrap}
+th{background:#EEECE8;color:var(--green);font-weight:600} tbody th{text-align:left;color:var(--forest)}
+td{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.04em}
+td.PROXY{background:#E3EBD3;color:#2C4A36} td.DIRECT{background:#F1E4C6;color:#6E5220}
+td.ERROR{background:#F0D9CF;color:#8A4332} td.SKIP{color:#74716A}
+pre{background:var(--forest-deep);color:#E6E3D8;border:1px solid rgba(181,196,156,.16);border-radius:16px;padding:16px 18px;overflow:auto;max-width:100%%;font-size:12.5px;line-height:1.7}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px;padding:6px;width:max-content;max-width:100%%;border-radius:999px;background:rgba(52,78,65,.07)}
+button{background:transparent;color:var(--green);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font:600 14px/1 inherit}
+button[aria-pressed=true]{background:var(--forest);color:#F2F0EA}
+ul{padding-left:20px} li{margin:4px 0}
+footer{background:var(--green);color:rgba(218,215,205,.86);padding:22px 0 26px;text-align:center;font-size:13.5px;margin-top:40px}
+</style></head><body><header class="top"><div class="inner"><p class="eyebrow">Real-client proxy measurement</p><h1>ProxyEnv Matrix report</h1>
+<p class="muted">Generated %s · %s · proxyenv-matrix %s</p></div></header><main>
 <div class="filters" id="filters"><span class="muted">Highlight:</span>
 <button data-o="ALL" aria-pressed="true">All</button><button data-o="PROXY">PROXY</button>
 <button data-o="DIRECT">DIRECT</button><button data-o="ERROR">ERROR</button><button data-o="SKIP">SKIP</button></div>
@@ -1334,7 +1342,7 @@ document.querySelectorAll('#filters button').forEach(function(b){b.addEventListe
 });});
 </script>
 </main>
-<footer>© 2026 ProxyEnv Matrix. Designed &amp; Developed by Vesper Chen. | Email: chenruozhu0614@gmail.com</footer>
+<footer><div class="inner">© 2026 ProxyEnv Matrix. Designed &amp; Developed by Vesper Chen. | Email: chenruozhu0614@gmail.com</div></footer>
 </body></html>
 """ % (_html.escape(report["generated_at"]), _html.escape(report["platform"]["system"]), _html.escape(report["version"]),
        table("env"), table("noproxy"), _html.escape(uc["bash"]), _html.escape(uc["powershell"]),
